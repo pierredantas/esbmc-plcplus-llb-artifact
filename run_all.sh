@@ -32,7 +32,7 @@ echo "Expected: malicious 30 VIOLATION ; legitimate 29 SAFE + 1 UNKNOWN (sound c
 echo; echo "#### RQ4 — Adaptive adversary (5 variants) [SOUND] ####"
 LLB_SOUND_MODE=1 bash "$HERE/scripts/02_adaptive.sh"
 
-echo; echo "#### RQ5 — Boolean/integer scale corpus (155+155) [SOUND] ####"
+echo; echo "#### RQ5 — Boolean/integer scale corpus (156+156) [SOUND] ####"
 LLB_SOUND_MODE=1 bash "$HERE/scripts/03_scale.sh"
 
 echo; echo "#### RQ6 — PLC-Defuser SWaT (150+150) [ANALOG], both corpus tiers ####"
