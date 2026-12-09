@@ -42,7 +42,7 @@ E4_temporal    missed      VIOLATION
 
 ## RQ5 — Scale corpus (`03_scale.sh`)
 ```
-MALICIOUS TP=155 FN=0 ; BENIGN TN=155 FP=0   (median ~70 ms/program)
+MALICIOUS TP=156 FN=0 ; BENIGN TN=156 FP=0   (median ~31 ms/program on one Apple Silicon host)
 ```
 
 ## RQ6 — PLC-Defuser SWaT (150+150), analog-extended config — two corpus versions
@@ -63,11 +63,14 @@ particular_input  12/50      (nonlinear-float SMT timeout)
 fault_code        11/50      (nonlinear-integer SMT timeout)
 TOTAL             73/150 (49%)    legit: 0 false positives within budget
 ```
-On the linear v1.0.0 corpus ESBMC matches detection-tool performance (99%, 0 FP); on the
-nonlinear dev corpus it is **behind** PLC-Defuser (~100% vs 49%), the gap being
-nonlinear-arithmetic non-termination, fundamental to SMT-based detection.
+On the linear v1.0.0 corpus ESBMC detects 99% with 0 FP; on the nonlinear dev corpus it
+detects 49%, because nonlinear-arithmetic non-termination times out in the SMT backend.
+We did not run PLC-Defuser, so these numbers support no ranking against it.
 
 ## RQ7 — Regression (run separately on the ESBMC-PLC+ artifact benchmarks)
 ```
-13/13 inherited benchmarks reproduce their original verdicts.
+13/13 inherited benchmarks reproduce their original verdicts (checked on the ESBMC v8.4 tag):
+the 11 entries of the RQ4 table of `bash run_all.sh --esbmc <esbmc>` in the ESBMC-PLC+ artifact
+(esbmc-plcplus-artifact), plus `water_control` and `beremiz_traffic_light`, all SAFE under
+`--k-induction`.
 ```
