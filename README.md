@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/pierredantas/esbmc-plcplus-llb-artifact/actions/workflows/ci.yml/badge.svg)](https://github.com/pierredantas/esbmc-plcplus-llb-artifact/actions/workflows/ci.yml)
 
-Archived release: [10.5281/zenodo.24989487](https://doi.org/10.5281/zenodo.24989487) (version 3; concept DOI [10.5281/zenodo.20832317](https://doi.org/10.5281/zenodo.20832317) resolves to the latest)
+Archived release: [10.5281/zenodo.25006053](https://doi.org/10.5281/zenodo.25006053) (version 4; concept DOI [10.5281/zenodo.20832317](https://doi.org/10.5281/zenodo.20832317) resolves to the latest)
 
 > **Continuous integration.** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs
 > two smoke-test jobs on every push: **validate** (lints the scripts, runs the corpus
