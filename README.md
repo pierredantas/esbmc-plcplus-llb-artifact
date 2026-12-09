@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/pierredantas/esbmc-plcplus-llb-artifact/actions/workflows/ci.yml/badge.svg)](https://github.com/pierredantas/esbmc-plcplus-llb-artifact/actions/workflows/ci.yml)
 
-Archived release: [10.5281/zenodo.20930052](https://doi.org/10.5281/zenodo.20930052)
+Archived release: [10.5281/zenodo.24989487](https://doi.org/10.5281/zenodo.24989487) (version 3; concept DOI [10.5281/zenodo.20832317](https://doi.org/10.5281/zenodo.20832317) resolves to the latest)
 
 > **Continuous integration.** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs
 > two smoke-test jobs on every push: **validate** (lints the scripts, runs the corpus
@@ -30,10 +30,10 @@ artifact/
 │   ├── 00_fetch_datasets.sh   fetch the public datasets at pinned versions
 │   ├── run_dataset.py         RQ2 — generic dataset runner (confusion matrix)
 │   ├── 02_adaptive.sh         RQ4 — adaptive adversary vs CFG-triage proxy
-│   ├── 03_scale.sh            RQ5 — Boolean/integer scale corpus (155+155)
+│   ├── 03_scale.sh            RQ5 — Boolean/integer scale corpus (156+156)
 │   └── run_swat_categories.py RQ6 — PLC-Defuser SWaT (run per pinned version)
 ├── corpora/
-│   ├── gen_corpus.py          generator for the 310-program scale corpus
+│   ├── gen_corpus.py          generator for the 312-program scale corpus
 │   ├── gen_adaptive.py        generator for the 5 adaptive variants
 │   ├── cfg_triage_proxy.py    transparent model of CFG trigger triage
 │   ├── make_forgery.py        value/actuator-forgery example (generality)
@@ -70,18 +70,18 @@ validate the image once and pin versions if upstream changes.
 |---|---|---|
 | RQ2 third-party detection | `run_dataset.py` (Water_tank) | 30/30 malicious; 29 SAFE +1 UNKNOWN; 0 FP |
 | RQ4 adaptive adversary | `02_adaptive.sh` | proxy 1/5, ESBMC 5/5 |
-| RQ5 scale (Boolean/integer) | `03_scale.sh` | TP=155 FN=0; TN=155 FP=0 |
+| RQ5 scale (Boolean/integer) | `03_scale.sh` | TP=156 FN=0; TN=156 FP=0 |
 | RQ6 real SWaT (v1.0.0, linear) | `run_swat_categories.py` (`PLC_Defuser_v1.0.0`) | 149/150 (99%); 0 FP |
-| RQ6 real SWaT (dev, nonlinear) | `run_swat_categories.py` (`PLC_Defuser_dev`) | 73/150 (timer 50/50); nonlinear timeout; behind PLC-Defuser |
+| RQ6 real SWaT (dev, nonlinear) | `run_swat_categories.py` (`PLC_Defuser_dev`) | 73/150 (timer 50/50); nonlinear timeout |
 | PoC (enabling) | `poc/families/gen_run_families.sh` | legit SAFE / malicious VIOLATION; triggers 12,25 |
 
-## Honesty notes (also in the paper)
-- Strong, sound results are the **Boolean/integer** configuration (RQ2, RQ5).
+## Scope and limits (also in the paper)
+- The sound results are the **Boolean/integer** configuration (RQ2, RQ5).
 - The **analog-extended** configuration (used for SWaT, RQ6) over-approximates and can
   introduce a false positive. RQ6 runs on **two pinned versions** of the SWaT corpus:
   the archived **v1.0.0** (linear-trigger bombs) → 149/150 (99%), 0 FP; and a later
-  **dev snapshot** (commit `0361129`, adds `i:=i*i` nonlinear bombs) → 49%, **not** parity
-  with PLC-Defuser (~100%) because nonlinear non-termination times out in SMT.
+  **dev snapshot** (commit `0361129`, adds `i:=i*i` nonlinear bombs) → 49%, because nonlinear
+  non-termination times out in SMT. We did not run PLC-Defuser and claim no parity.
 - The scan-watchdog is **opt-in**: pass `--ld-scan-watchdog --ld-scan-budget 8`. The
   sound/analog toggle is the `--ld-sound-mode` flag (was the `LLB_SOUND_MODE` env var).
 - The CFG-triage comparator (RQ4) is a transparent **model**, not PLC-Defuser itself.
