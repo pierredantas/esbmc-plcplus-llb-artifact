@@ -19,7 +19,7 @@
 FROM ubuntu:22.04
 
 ARG ESBMC_REPO=https://github.com/esbmc/esbmc.git
-ARG ESBMC_REF=master
+ARG ESBMC_REF=v8.4
 ENV DEBIAN_FRONTEND=noninteractive
 
 # --- build dependencies (per ESBMC's Ubuntu build instructions) ---
@@ -33,9 +33,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /opt
 # --- get the ESBMC-PLC+ source and apply the modeling layer ---
 RUN git clone --depth 1 --branch ${ESBMC_REF} ${ESBMC_REPO} esbmc
-COPY src/modeling_layer.patch /opt/modeling_layer.patch
-RUN cd esbmc && git apply /opt/modeling_layer.patch \
-    && test -f src/ld-frontend/ir_gen/st_fb_translator.cpp   # sanity: patch applied
+# v8.4 and later already contain the modeling layer; for v8.3.0 apply src/modeling_layer.patch first
+RUN cd esbmc && test -f src/ld-frontend/ir_gen/st_fb_translator.cpp
 
 # --- build (adjust flags to your ESBMC-PLC+ build if needed) ---
 RUN cd esbmc && mkdir -p build && cd build \
@@ -44,6 +43,7 @@ RUN cd esbmc && mkdir -p build && cd build \
          -DLLVM_DIR=/usr/lib/llvm-14/cmake \
          -DClang_DIR=/usr/lib/cmake/clang-14 \
          -DENABLE_Z3=ON \
+         -DENABLE_LD_FRONTEND=ON \
     && ninja esbmc
 ENV ESBMC=/opt/esbmc/build/src/esbmc/esbmc
 
