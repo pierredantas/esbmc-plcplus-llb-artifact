@@ -43,8 +43,8 @@ artifact/
 
 ## Quick start (existing ESBMC-PLC+ binary)
 ```bash
-# 1. Build/obtain the ESBMC-PLC+ engine with the modeling layer (see REQUIREMENTS.md)
-export ESBMC=/path/to/esbmc          # the patched ESBMC-PLC+ binary
+# 1. Build ESBMC v8.4 or later with -DENABLE_LD_FRONTEND=On (off by default; see REQUIREMENTS.md)
+export ESBMC=/path/to/esbmc          # a build with the LD frontend and the modeling layer
 # 2. Reproduce everything
 bash run_all.sh
 ```
@@ -52,7 +52,7 @@ Individual experiments: `bash scripts/02_adaptive.sh`, `bash scripts/03_scale.sh
 The PoC needs no datasets: `bash corpora/poc/families/gen_run_families.sh`.
 
 ## From-scratch build (Docker, environment-independent)
-`Dockerfile` builds ESBMC-PLC+ from source, applies `src/modeling_layer.patch`, and
+`Dockerfile` builds ESBMC v8.4 from source with `-DENABLE_LD_FRONTEND=ON` (the layer is already in v8.4; `src/modeling_layer.patch` is for v8.3.0) and
 bundles the harnesses — no local toolchain needed:
 ```bash
 docker build -t llb-esbmc \
@@ -61,9 +61,7 @@ docker build -t llb-esbmc \
 docker run --rm -it llb-esbmc                 # dataset-free PoC (fast, no network)
 docker run --rm -it llb-esbmc bash run_all.sh # full reproduction (needs network)
 ```
-The patch targets ESBMC's LD frontend (`src/ld-frontend/`), so `ESBMC_REPO/REF` must
-point at an ESBMC-PLC+ source containing it. The ESBMC build is heavy/version-sensitive;
-validate the image once and pin versions if upstream changes.
+The Dockerfile was not built in the review environment; the local builds used the v8.4 tag with the same CMake options. The ESBMC build is heavy and version-sensitive.
 
 ## Claims ↔ experiments
 | Paper claim | Script | Reference result |
