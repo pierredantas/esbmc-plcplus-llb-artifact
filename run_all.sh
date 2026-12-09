@@ -13,7 +13,7 @@ if ! "$ESBMC" --version >/dev/null 2>&1; then
   echo "ERROR: ESBMC not runnable ('$ESBMC'). Set ESBMC=/path/to/esbmc-plc+ binary."; exit 1
 fi
 echo "ESBMC: $("$ESBMC" --version 2>&1 | head -1)"
-echo "Note: ESBMC must be the ESBMC-PLC+ build WITH src/modeling_layer.patch applied."
+echo "Note: ESBMC must be release v8.4 or later built with -DENABLE_LD_FRONTEND=On (or v8.3.0 with src/modeling_layer.patch)."
 echo
 
 bash "$HERE/scripts/00_fetch_datasets.sh"
