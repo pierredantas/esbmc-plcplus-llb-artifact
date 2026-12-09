@@ -13,7 +13,8 @@ The contribution is `src/modeling_layer.patch`, applied to the ESBMC-PLC+ LD fro
 ```bash
 # in the ESBMC-PLC+ source tree:
 git apply /path/to/artifact/src/modeling_layer.patch
-# build (existing ESBMC build instructions; e.g. with an existing build dir):
+# configure: the LD frontend is OFF by default and must be enabled (else no --ld-* flags)
+cmake -S . -B build -GNinja -DCMAKE_BUILD_TYPE=Release -DENABLE_LD_FRONTEND=On -DENABLE_Z3=On
 cmake --build build --target esbmc -j8
 export ESBMC=$PWD/build/src/esbmc/esbmc
 ```
